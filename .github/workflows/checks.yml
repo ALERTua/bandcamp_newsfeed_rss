@@ -12,17 +12,22 @@ on:
 
   pull_request:
 
+permissions: {}
 
 jobs:
   checks:
     name: Checks
     runs-on: ubuntu-latest
+    permissions:
+      contents: read  # checkout
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "latest"
           enable-cache: true
@@ -33,3 +38,22 @@ jobs:
 
       - name: Pre-commit on all files
         run: BANDCAMP_USERNAME="test_user" IDENTITY="test_identity_value" uv run pre-commit run --all-files
+
+  dependabot-merge:
+    # merges a patch or minor update of Dependabot after the checks pass
+    needs: checks
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    uses: ALERTua/ci-workflows/.github/workflows/dependabot-merge.yml@v4.3.0
+    permissions:
+      contents: write # merge of the pull request
+      pull-requests: write # merge of the pull request
+
+  dependabot-dispatch:
+    # the push of the bot merge starts no workflow, so the image of main gets built here
+    needs: dependabot-merge
+    if: needs.dependabot-merge.outputs.merged == 'true'
+    uses: ALERTua/ci-workflows/.github/workflows/dispatch-workflows.yml@v4.3.0
+    permissions:
+      actions: write # start of docker-image.yml
+    with:
+      workflows: docker-image.yml
