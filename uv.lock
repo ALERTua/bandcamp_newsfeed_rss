@@ -124,14 +124,14 @@ wheels = [
 
 [[package]]
 name = "bandcamp-async-api"
-version = "0.3.0"
+version = "0.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/2d/dd/550a8e17978b14f369c213fbf60d4f80ef9f753e910d3851415c1af021ca/bandcamp_async_api-0.3.0.tar.gz", hash = "sha256:d96a0d6340bf7b7c89a39076fcceb0ea4739a31b22d26d5979f925c4d0ae12f7", size = 19561, upload-time = "2026-10-02T12:29:53.31Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/3c/c1/e0eb644be3b4880ab9e5a76912a04f7aa9e43482291f366ebe45172f5b2d/bandcamp_async_api-0.4.0.tar.gz", hash = "sha256:82e43e73b5c044081e4c4945583cedc23a8589dab0369728ec9c9674ad9d401b", size = 20202, upload-time = "2026-12-15T16:24:50.899Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/26/d2/5a64c29b18709ad014bb2674b52989e7ffda96867953d67da431731c1a2c/bandcamp_async_api-0.3.0-py3-none-any.whl", hash = "sha256:0f2eb13c2ac389027da22ede70f30551fd109fbb565dd518e2bc7406e8d1f691", size = 21146, upload-time = "2026-10-02T12:29:52.226Z" },
+    { url = "https://files.pythonhosted.org/packages/dd/1c/eca747e8085c09e0882bce0431eff72e3900d476b7423c5335d2126465bd/bandcamp_async_api-0.4.0-py3-none-any.whl", hash = "sha256:aca91e5d39c4e5c81412fec82ab8ef9728e733b21640652621caa094a0c404aa", size = 21146, upload-time = "2026-12-15T16:24:50.04Z" },
 ]
 
 [[package]]
